@@ -22,6 +22,39 @@ FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 _WEATHER_CODE_TABLE: dict[int, str] = {
     0: "快晴",
     1: "ほぼ快晴",
+    2: "一部曇り",
+    3: "曇り",
+    45: "霧",
+    48: "着氷性の霧",
+    51: "弱い霧雨",
 def weather_code_to_condition(code: int) -> str:
     """WMO Weather interpretation codeを日本語の概況文字列に変換する。"""
     return _WEATHER_CODE_TABLE.get(int(code), f"不明な天気コード({code})")
+
+class WeatherLookupError(RuntimeError):
+    """地名解決やAPI呼び出しに失敗したときの例外。"""
+
+
+def geocode_location(location: str, timeout: float = 5.0) -> dict[str, Any]:
+    """地名から緯度経度を取得する（Open-Meteo Geocoding API）。
+
+    戻り値: {"name": str, "latitude": float, "longitude": float}
+    """
+    query = urllib.parse.urlencode(
+        {"name": location, "count": 1, "language": "ja", "format": "json"}
+    )
+    url = f"{GEOCODING_URL}?{query}"
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:  # noqa: BLE001 - 外部APIの失敗を一箇所にまとめる
+        raise WeatherLookupError(f"ジオコーディングに失敗しました: {exc}") from exc
+
+    results = payload.get("results") or []
+    if not results:
+        raise WeatherLookupError(f"地名 '{location}' が見つかりませんでした")
+
+    top = results[0]
+    return {
+        "name": top.get("name", location),
+    }
