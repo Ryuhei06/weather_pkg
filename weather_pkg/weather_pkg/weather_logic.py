@@ -119,5 +119,8 @@ def build_weather_report(location: str, timeout: float = 5.0) -> dict[str, Any]:
     return {
         "location": location,
         "resolved_name": geo["name"],
+        "latitude": geo["latitude"],
+        "longitude": geo["longitude"],
         **parsed,
+
     }
