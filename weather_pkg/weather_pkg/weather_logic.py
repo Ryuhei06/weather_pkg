@@ -30,6 +30,11 @@ _WEATHER_CODE_TABLE: dict[int, str] = {
     61: "弱い雨",
     63: "雨",
     65: "強い雨",
+    65: "強い雨",
+    71: "弱い雪",
+    73: "雪",
+    75: "強い雪",
+
 def weather_code_to_condition(code: int) -> str:
     """WMO Weather interpretation codeを日本語の概況文字列に変換する。"""
     return _WEATHER_CODE_TABLE.get(int(code), f"不明な天気コード({code})")
@@ -60,8 +65,7 @@ def geocode_location(location: str, timeout: float = 5.0) -> dict[str, Any]:
     top = results[0]
     return {
         "name": top.get("name", location),
-        "latitude": float(top["latitude"]),
-        "longitude": float(top["longitude"]),
+       
     }
 
 def fetch_current_weather(
@@ -72,7 +76,8 @@ def fetch_current_weather(
         {
             "latitude": latitude,
             "longitude": longitude,
-            
+            "current": "temperature_2m,precipitation,weather_code",
+            "timezone": "UTC",
         }
     )
     url = f"{FORECAST_URL}?{query}"
@@ -86,3 +91,12 @@ def fetch_current_weather(
     if current is None:
         raise WeatherLookupError("APIレスポンスに 'current' が含まれていません")
     return current
+
+
+def parse_current_weather(current: dict[str, Any]) -> dict[str, Any]:
+    """Open-Meteo の 'current' ブロックを、メッセージ用の辞書に変換する。"""
+    code = int(current["weather_code"])
+    return {
+        "temperature": float(current["temperature_2m"]),
+        "precipitation": float(current["precipitation"]),
+    }
