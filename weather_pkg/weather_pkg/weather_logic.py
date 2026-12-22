@@ -34,7 +34,12 @@ _WEATHER_CODE_TABLE: dict[int, str] = {
     71: "弱い雪",
     73: "雪",
     75: "強い雪",
-
+    80: "弱いにわか雨",
+    81: "にわか雨",
+    82: "激しいにわか雨",
+    95: "雷雨",
+    96: "雷雨（ひょうを伴う）",
+    99: "雷雨（激しいひょうを伴う）",
 def weather_code_to_condition(code: int) -> str:
     """WMO Weather interpretation codeを日本語の概況文字列に変換する。"""
     return _WEATHER_CODE_TABLE.get(int(code), f"不明な天気コード({code})")
@@ -65,7 +70,8 @@ def geocode_location(location: str, timeout: float = 5.0) -> dict[str, Any]:
     top = results[0]
     return {
         "name": top.get("name", location),
-       
+        "latitude": float(top["latitude"]),
+        "longitude": float(top["longitude"]),
     }
 
 def fetch_current_weather(
@@ -99,4 +105,19 @@ def parse_current_weather(current: dict[str, Any]) -> dict[str, Any]:
     return {
         "temperature": float(current["temperature_2m"]),
         "precipitation": float(current["precipitation"]),
+        "weather_code": code,
+        "condition": weather_code_to_condition(code),
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+
+
+def build_weather_report(location: str, timeout: float = 5.0) -> dict[str, Any]:
+    """地名を受け取り、Weather.msg に詰める辞書をまとめて組み立てる。"""
+    geo = geocode_location(location, timeout=timeout)
+    current = fetch_current_weather(geo["latitude"], geo["longitude"], timeout=timeout)
+    parsed = parse_current_weather(current)
+    return {
+        "location": location,
+        "resolved_name": geo["name"],
+        **parsed,
     }
