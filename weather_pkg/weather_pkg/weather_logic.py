@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
 from typing import Any
 
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
@@ -25,9 +27,10 @@ _WEATHER_CODE_TABLE: dict[int, str] = {
     45: "霧",
     48: "着氷性の霧",
     51: "弱い霧雨",
+    53: "霧雨",
+    55: "強い霧雨",
     61: "弱い雨",
     63: "雨",
-    65: "強い雨",
     65: "強い雨",
     71: "弱い雪",
     73: "雪",
@@ -38,6 +41,9 @@ _WEATHER_CODE_TABLE: dict[int, str] = {
     95: "雷雨",
     96: "雷雨（ひょうを伴う）",
     99: "雷雨（激しいひょうを伴う）",
+}
+
+
 def weather_code_to_condition(code: int) -> str:
     """WMO Weather interpretation codeを日本語の概況文字列に変換する。"""
     return _WEATHER_CODE_TABLE.get(int(code), f"不明な天気コード({code})")
