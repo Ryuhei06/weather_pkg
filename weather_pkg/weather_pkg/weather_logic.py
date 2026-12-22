@@ -10,8 +10,6 @@ from __future__ import annotations
 
 import json
 import urllib.parse
-import urllib.request
-from datetime import datetime, timezone
 from typing import Any
 
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
