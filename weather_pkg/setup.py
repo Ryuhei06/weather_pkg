@@ -29,6 +29,7 @@ setup(
     entry_points={
         "console_scripts": [
             "weather_publisher = weather_pkg.weather_publisher:main",
+            "weather_subscriber = weather_pkg.weather_subscriber:main",
         ],
     },
 )
