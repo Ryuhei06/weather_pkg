@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Ryuhei Nara
+# SPDX-License-Identifier: BSD-3-Clause
+"""地名を指定して天気予報を定期的にパブリッシュするノード。
+
+地名は標準入力ではなく、ROS 2 のパラメータ(= 引数)として渡す。
+
+    ros2 run weather_pkg weather_publisher --ros-args -p location:=Tokyo
+
+"""
+
+from __future__ import annotations
+
+import rclpy
+from rclpy.node import Node
+
+from weather_msgs.msg import Weather
+
+
+class WeatherPublisher(Node):
+    def __init__(self) -> None:
+        super().__init__("weather_publisher")
+
+        self.declare_parameter("location", "Tokyo")
+
+
+        self._publisher = self.create_publisher(Weather, "weather", 10)
+        self._timer = self.create_timer(interval, self._on_timer)
+
+        self.get_logger().info(
+            f"location='{self._location}' interval_sec={interval} で開始します"
+        )
+        self._on_timer()
+
+    def _on_timer(self) -> None:
+        try:
+            report = build_weather_report(self._location)
+        except WeatherLookupError as exc:
+            self.get_logger().error(str(exc))
+            return
+
+        msg = Weather()
+        msg.location = report["location"]
+        msg.latitude = report["latitude"]
+        msg.longitude = report["longitude"]
+        msg.temperature = report["temperature"]
+        msg.updated_at = report["updated_at"]
+
+        self._publisher.publish(msg)
+        self.get_logger().info(
+            f"{msg.resolved_name}: {msg.condition} / {msg.temperature}°C"
+        )
+
+
+def main(args: list[str] | None = None) -> None:
+    rclpy.init(args=args)
+    node = WeatherPublisher()
+    try:
+        rclpy.spin(node)
+
+
+if __name__ == "__main__":
+    main()
+EOF
