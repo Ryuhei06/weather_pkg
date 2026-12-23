@@ -24,6 +24,12 @@ class WeatherPublisher(Node):
         self.declare_parameter("location", "Tokyo")
         self.declare_parameter("interval_sec", 600.0)
 
+        self._location = (
+            self.get_parameter("location").get_parameter_value().string_value
+        )
+        interval = (
+            self.get_parameter("interval_sec").get_parameter_value().double_value
+        )
 
         self._publisher = self.create_publisher(Weather, "weather", 10)
         self._timer = self.create_timer(interval, self._on_timer)
@@ -48,6 +54,7 @@ class WeatherPublisher(Node):
         msg.temperature = report["temperature"]
         msg.precipitation = report["precipitation"]
         msg.weather_code = report["weather_code"]
+        msg.condition = report["condition"]
         msg.updated_at = report["updated_at"]
 
         self._publisher.publish(msg)
