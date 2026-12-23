@@ -15,13 +15,14 @@ import rclpy
 from rclpy.node import Node
 
 from weather_msgs.msg import Weather
-
+from weather_pkg.weather_logic import WeatherLookupError, build_weather_report
 
 class WeatherPublisher(Node):
     def __init__(self) -> None:
         super().__init__("weather_publisher")
 
         self.declare_parameter("location", "Tokyo")
+        self.declare_parameter("interval_sec", 600.0)
 
 
         self._publisher = self.create_publisher(Weather, "weather", 10)
@@ -41,9 +42,12 @@ class WeatherPublisher(Node):
 
         msg = Weather()
         msg.location = report["location"]
+        msg.resolved_name = report["resolved_name"]
         msg.latitude = report["latitude"]
         msg.longitude = report["longitude"]
         msg.temperature = report["temperature"]
+        msg.precipitation = report["precipitation"]
+        msg.weather_code = report["weather_code"]
         msg.updated_at = report["updated_at"]
 
         self._publisher.publish(msg)
@@ -57,7 +61,11 @@ def main(args: list[str] | None = None) -> None:
     node = WeatherPublisher()
     try:
         rclpy.spin(node)
-
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
 
 if __name__ == "__main__":
     main()
