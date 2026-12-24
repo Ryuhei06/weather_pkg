@@ -5,7 +5,7 @@
 ## 動作確認環境
 
 - ROS 2 Jazzy Jalisco
-- Ubuntu 24.04 (WSL2)
+- Ubuntu 24.04 
 - Python 3.12（標準ライブラリのみ使用。追加のPythonライブラリは不要）
 - インターネット接続（Open-Meteo APIへのアクセスに使用）
 
@@ -74,6 +74,43 @@ $ ros2 run weather_pkg weather_subscriber
 
 $ ros2 topic echo /weather
 
+### 実行結果の例
+
+`weather_publisher`を実行すると、次のようなログが出ます（天気は実行時点のものなので、時間や場所によって変わります）。
+
+```
+$ ros2 run weather_pkg weather_publisher --ros-args -p location:=Tokyo -p interval_sec:=30.0
+[INFO] [1798079184.430215824] [weather_publisher]: location='Tokyo' interval_sec=30.0 で開始します
+[INFO] [1798079187.620751923] [weather_publisher]: 東京都: 快晴 / 11.9°C
+[INFO] [1798079217.401384905] [weather_publisher]: 東京都: 快晴 / 11.9°C
+[INFO] [1798079248.992940674] [weather_publisher]: 東京都: 快晴 / 11.9°C
+```
+
+`/weather`トピックの中身は次のようになります（複数地点を順番にパブリッシュした場合の例）。
+
+```
+$ ros2 topic echo /weather
+location: Sapporo
+resolved_name: 札幌市
+latitude: 43.06667
+longitude: 141.35
+temperature: 1.1
+precipitation: 0.03
+weather_code: 71
+condition: 弱い雪
+updated_at: '2026-12-24T02:26:56+00:00'
+---
+location: Tokyo
+resolved_name: 東京都
+latitude: 35.6895
+longitude: 139.69171
+temperature: 11.9
+precipitation: 0.0
+weather_code: 0
+condition: 快晴
+updated_at: '2026-12-24T02:26:57+00:00'
+---
+```
 
 ## テスト
 
@@ -85,5 +122,5 @@ $ colcon test-result --verbose
 
 ## ライセンス
 
-[BSD-3-Clause](./LICENSE)
-EOF
+BSD 3-Clause License です。詳しくは 。[BSD-3-Clause](./LICENSE)を見てください。
+Copyright (c) 2026, 奈良隆平 (Ryuhei Nara)
