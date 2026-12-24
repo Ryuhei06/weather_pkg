@@ -20,8 +20,7 @@ jobs:
           apt-get update
           rosdep update
           rosdep install --from-paths src --ignore-src -r -y
-          pip install --break-system-packages pytest
-
+          python3 -m pip install --break-system-packages pytest
       - name: Build
         shell: bash
         run: |
