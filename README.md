@@ -40,8 +40,9 @@ ROS 2パッケージのインストール方法は規格化されているため
 
 指定した地名の天気を Open-Meteo API から取得し、`/weather` トピックにパブリッシュします。地名は標準入力ではなくROS 2パラメータで指定します。
 
+```
 $ ros2 run weather_pkg weather_publisher --ros-args -p location:=Tokyo -p interval_sec:=600.0
-
+```
 
 | パラメータ | デフォルト | 説明 |
 | --- | --- | --- |
@@ -52,8 +53,9 @@ $ ros2 run weather_pkg weather_publisher --ros-args -p location:=Tokyo -p interv
 
 `/weather` トピックを購読し、降水量・気温が閾値を超えたら警告ログ（`WARN`レベル）を出します。
 
+```
 $ ros2 run weather_pkg weather_subscriber --ros-args -p rain_threshold_mm:=0.1 -p hot_threshold_c:=35.0 -p cold_threshold_c:=0.0
-
+```
 
 | パラメータ | デフォルト | 説明 |
 | --- | --- | --- |
@@ -72,7 +74,10 @@ $ ros2 run weather_pkg weather_publisher --ros-args -p location:=Sapporo -p inte
 $ ros2 run weather_pkg weather_subscriber
 ```
 
+```
 $ ros2 topic echo /weather
+```
+
 
 ### 実行結果の例
 
@@ -116,9 +121,10 @@ updated_at: '2026-12-24T02:26:57+00:00'
 
 `weather_pkg/weather_logic.py` は実際のネットワーク通信を行う関数（`geocode_location` / `fetch_current_weather`）と、受け取ったデータを変換するだけの純粋関数（`weather_code_to_condition` / `parse_current_weather`）に分けてあります。GitHub ActionsのCIでは外部APIへの依存を避けるため、純粋関数部分のみを固定データで単体テストしています。
 
+x```
 $ colcon test --packages-select weather_pkg
 $ colcon test-result --verbose
-
+```
 
 ## ライセンス
 
