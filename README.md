@@ -121,7 +121,7 @@ updated_at: '2026-12-24T02:26:57+00:00'
 
 `weather_pkg/weather_logic.py` は実際のネットワーク通信を行う関数（`geocode_location` / `fetch_current_weather`）と、受け取ったデータを変換するだけの純粋関数（`weather_code_to_condition` / `parse_current_weather`）に分けてあります。GitHub ActionsのCIでは外部APIへの依存を避けるため、純粋関数部分のみを固定データで単体テストしています。
 
-x```
+```
 $ colcon test --packages-select weather_pkg
 $ colcon test-result --verbose
 ```
