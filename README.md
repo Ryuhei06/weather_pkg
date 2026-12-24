@@ -34,49 +34,13 @@ ROS 2パッケージのインストール方法は規格化されているため
 | `updated_at` | string | 取得時刻（ISO8601, UTC） |
 
 
-## ノード
-
-### `weather_publisher`
-
-指定した地名の天気を Open-Meteo API から取得し、`/weather` トピックにパブリッシュします。地名は標準入力ではなくROS 2パラメータで指定します。
-
-```
-$ ros2 run weather_pkg weather_publisher --ros-args -p location:=Tokyo -p interval_sec:=600.0
-```
-
-| パラメータ | デフォルト | 説明 |
-| --- | --- | --- |
-| `location` | `Tokyo` | 天気を取得する地名 |
-| `interval_sec` | `600.0` | 取得間隔 [秒] |
-
-### `weather_subscriber`
-
-`/weather` トピックを購読し、降水量・気温が閾値を超えたら警告ログ（`WARN`レベル）を出します。
-
-```
-$ ros2 run weather_pkg weather_subscriber --ros-args -p rain_threshold_mm:=0.1 -p hot_threshold_c:=35.0 -p cold_threshold_c:=0.0
-```
-
-| パラメータ | デフォルト | 説明 |
-| --- | --- | --- |
-| `rain_threshold_mm` | `0.1` | これ以上の降水量で雨の警告 |
-| `hot_threshold_c` | `35.0` | これ以上の気温で高温警告 |
-| `cold_threshold_c` | `0.0` | これ以下の気温で低温警告 |
 
 
-別々のターミナルで以下を実行すると、取得した天気と警告ログが流れます。
+## 使い方
 
-```
-$ ros2 run weather_pkg weather_publisher --ros-args -p location:=Sapporo -p interval_sec:=60.0
-```
-
-```
-$ ros2 run weather_pkg weather_subscriber
-```
-
-```
-$ ros2 topic echo /weather
-```
+1. `weather_publisher`を起動（地名を指定）
+2. （必要なら）`weather_subscriber`を起動して警告を監視
+3. `ros2 topic echo /weather`で中身を確認
 
 
 ### 実行結果の例
@@ -116,6 +80,51 @@ condition: 快晴
 updated_at: '2026-12-24T02:26:57+00:00'
 ---
 ```
+## ノードの仕様
+
+### `weather_publisher`
+
+指定した地名の天気を Open-Meteo API から取得し、`/weather` トピックにパブリッシュします。地名は標準入力ではなくROS 2パラメータで指定>
+
+```
+$ ros2 run weather_pkg weather_publisher --ros-args -p location:=Tokyo -p interval_sec:=600.0
+```
+
+| パラメータ | デフォルト | 説明 |
+| --- | --- | --- |
+| `location` | `Tokyo` | 天気を取得する地名 |
+| `interval_sec` | `600.0` | 取得間隔 [秒] |
+
+### `weather_subscriber`
+
+`/weather` トピックを購読し、降水量・気温が閾値を超えたら警告ログ（`WARN`レベル）を出します。
+
+```
+$ ros2 run weather_pkg weather_subscriber --ros-args -p rain_threshold_mm:=0.1 -p hot_threshold_c:=35.0 -p cold_threshold_c:=0.0
+```
+
+| パラメータ | デフォルト | 説明 |
+| --- | --- | --- |
+| `rain_threshold_mm` | `0.1` | これ以上の降水量で雨の警告 |
+| `hot_threshold_c` | `35.0` | これ以上の気温で高温警告 |
+| `cold_threshold_c` | `0.0` | これ以下の気温で低温警告 |
+
+
+別々のターミナルで以下を実行すると、取得した天気と警告ログが流れます。
+
+
+```
+$ ros2 run weather_pkg weather_publisher --ros-args -p location:=Sapporo -p interval_sec:=60.0
+```
+
+```
+$ ros2 run weather_pkg weather_subscriber
+```
+
+```
+$ ros2 topic echo /weather
+```
+
 
 ## テスト
 
