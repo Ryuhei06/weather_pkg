@@ -1,6 +1,5 @@
 # weather_pkg
 
-![test](https://github.com/Ryuhei06/weather_pkg/actions/workflows/test.yml/badge.svg)
 
 指定した地名の現在の天気を [Open-Meteo](https://open-meteo.com/) から定期的に取得して ROS 2 トピックにパブリッシュし、降水・気温が閾値を超えたら警告ログを出す ROS 2 パッケージです。
 
