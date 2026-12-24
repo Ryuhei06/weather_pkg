@@ -18,6 +18,7 @@ jobs:
       - name: Install extra Python test dependencies
         run: |
           apt-get update
+          apt-get install -y python3-pip
           rosdep update
           rosdep install --from-paths src --ignore-src -r -y
           python3 -m pip install --break-system-packages pytest
