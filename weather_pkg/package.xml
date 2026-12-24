@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  SPDX-FileCopyrightText: 2026 Ryuhei Nara
+  SPDX-FileCopyrightText: 2026 奈良隆平 (Ryuhei Nara)
   SPDX-License-Identifier: BSD-3-Clause
 -->
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
@@ -11,7 +11,7 @@
     指定した地名の天気予報を Open-Meteo API から定期取得してパブリッシュし、
     降水・気温の閾値を監視するサブスクライバーを提供するパッケージ。
   </description>
-  <maintainer email="your-email@example.com">Ryuhei Nara</maintainer>
+  <maintainer email="your-email@example.com">奈良隆平 (Ryuhei Nara)</maintainer>
   <license>BSD-3-Clause</license>
 
   <buildtool_depend>ament_python</buildtool_depend>

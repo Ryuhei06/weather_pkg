@@ -129,4 +129,4 @@ $ colcon test-result --verbose
 ## ライセンス
 
 BSD 3-Clause License です。詳しくは 。[BSD-3-Clause](./LICENSE)を見てください。
-Copyright (c) 2026, 奈良隆平 (Ryuhei Nara)
+Copyright (c) 2026, 奈良隆平 (奈良隆平 (Ryuhei Nara))

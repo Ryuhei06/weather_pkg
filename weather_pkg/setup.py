@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ryuhei Nara
+# SPDX-FileCopyrightText: 2026 奈良隆平 (Ryuhei Nara)
 # SPDX-License-Identifier: BSD-3-Clause
 import os
 from glob import glob
@@ -18,7 +18,7 @@ setup(
     ],
     install_requires=["setuptools"],
     zip_safe=True,
-    maintainer="Ryuhei Nara",
+    maintainer="奈良隆平 (Ryuhei Nara)",
     maintainer_email="your-email@example.com",
     description=(
         "指定した地名の天気予報を Open-Meteo API から定期取得してパブリッシュし、"

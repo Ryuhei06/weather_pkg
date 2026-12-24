@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ryuhei Nara
+# SPDX-FileCopyrightText: 2026 奈良隆平 (Ryuhei Nara)
 # SPDX-License-Identifier: BSD-3-Clause
 cmake_minimum_required(VERSION 3.8)
 project(weather_msgs)

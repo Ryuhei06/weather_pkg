@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Ryuhei Nara
+# SPDX-FileCopyrightText: 2026 奈良隆平 (Ryuhei Nara)
 # SPDX-License-Identifier: BSD-3-Clause
 """/weather トピックを購読し、降水・気温の閾値を超えたら警告するノード。
 
